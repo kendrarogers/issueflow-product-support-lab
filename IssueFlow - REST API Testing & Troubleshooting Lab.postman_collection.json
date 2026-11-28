@@ -1,0 +1,191 @@
+{
+  "info": {
+    "_postman_id": "1c2c696f-385c-4b19-9165-1544980fbffc",
+    "name": "IssueFlow | REST API Testing & Troubleshooting Lab",
+    "description": "# IssueFlow | REST API Testing & Troubleshooting Lab\n\n**Created by:** Kendra Rogers  \n**Project type:** Hands-on Technical Product Support Portfolio  \n**Tools:** Postman, REST APIs, JSON, HTTP  \n**Test environment:** JSONPlaceholder Public REST API\n\n## Project Overview\n\nThis project demonstrates practical API testing, technical troubleshooting, error investigation and response validation within a simulated SaaS product support environment.\n\nThe project connects to the IssueFlow Software Bug Investigation Lab, using a fictional customer-reported software defect (IF-101) to demonstrate API-based support operations.\n\n## Objectives\n\n- Execute GET, POST, PATCH and DELETE requests.\n    \n- Interpret HTTP status codes and JSON responses.\n    \n- Perform positive and negative API testing.\n    \n- Investigate unexpected API errors.\n    \n- Identify and correct malformed JSON payloads.\n    \n- Document expected versus actual behavior.\n    \n- Verify corrective actions through retesting.\n    \n\n## API Configuration\n\n**Base URL:** [https://jsonplaceholder.typicode.com](https://jsonplaceholder.typicode.com)\n\n**Authentication:** None required\n\n**Content-Type:** application/json for JSON payloads\n\n## Manual Test Results\n\n| Test Case | Method | Expected | Actual | Response Time | Result |\n| --- | --- | --- | --- | --- | --- |\n| API-001 | GET | 200 | 200 | 26 ms | PASS |\n| API-002 | GET | 404 | 404 | 28 ms | PASS |\n| API-003 | POST | 201 | 201 | 40 ms | PASS after correction |\n| API-004 | PATCH | 200 | 200 | 30 ms | PASS |\n| API-005 | DELETE | 200 | 200 | 39 ms | PASS |\n\n## Technical Troubleshooting Case Study\n\nDuring API-003, the server returned a 500 Internal Server Error instead of the expected 201 Created response.\n\nAnalysis of the response body revealed a JSON SyntaxError at line 2, column 2.\n\nInspection of the request payload identified an additional opening curly brace, resulting in malformed JSON.\n\nAfter correcting the payload and resubmitting the request, the API returned 201 Created, confirming successful resolution of the request formatting error.\n\nThis investigation demonstrates the importance of examining response details rather than relying solely on HTTP status codes when diagnosing API failures.\n\n## Verified Outcomes\n\n- Five manual API test cases passed.\n    \n- Four HTTP methods successfully practiced.\n    \n- One unexpected API error investigated and resolved.\n    \n- Positive and negative testing successfully demonstrated.\n    \n- Partial record update validated against original response data.\n    \n\n## Reproduction Instructions\n\n1. Import this collection into Postman.\n    \n2. Select an individual API request.\n    \n3. Click Send.\n    \n4. Compare the response status and body against the expected results.\n    \n5. Review any unexpected responses before determining the cause of failure.\n    \n\n## Environment Limitations\n\nJSONPlaceholder is a public testing API that simulates creation, modification and deletion operations without permanently changing server records.\n\nResponse times represent individual observed requests and are not performance benchmarks.\n\nAll customer and support ticket information used in this project is fictional.\n\n## Skills Demonstrated\n\nREST API Testing | Postman | JSON | HTTP | Technical Troubleshooting | Error Investigation | Defect Documentation | SaaS Product Support | Response Validation | Technical Communication\n\n## Automated API Validation & Collection Execution\n\nFollowing successful manual testing, JavaScript-based response validation scripts were configured for all five API requests using Postman's testing framework.\n\nAutomated assertions verified HTTP status codes, JSON response formats, record identifiers, data types, support ticket attributes, partial update integrity and expected error responses.\n\n### Verified Collection Runner Results\n\n**Execution date:** November 28, 2026  \n**Run type:** Functional  \n**Execution method:** Local  \n**Iterations:** 1\n\n| Test Case | HTTP Method | HTTP Status | Assertions Passed | Response Time |\n| --- | --- | --- | --- | --- |\n| API-001 | GET | 200 OK | 5/5 | 1,011 ms |\n| API-002 | GET | 404 Not Found | 3/3 | 158 ms |\n| API-003 | POST | 201 Created | 7/7 | 151 ms |\n| API-004 | PATCH | 200 OK | 6/6 | 106 ms |\n| API-005 | DELETE | 200 OK | 3/3 | 94 ms |\n\n### Execution Summary\n\n- Total automated assertions: 24\n    \n- Passed: 24\n    \n- Failed: 0\n    \n- Skipped: 0\n    \n- Execution errors: 0\n    \n- Pass rate: 100%\n    \n- Total execution duration: 6.884 seconds\n    \n- Average response time: 304 milliseconds\n    \n\n### Technical Competencies Demonstrated\n\n- JavaScript-based automated API response validation\n    \n- Positive and negative API testing\n    \n- HTTP status code interpretation\n    \n- JSON structure and data type validation\n    \n- Partial update integrity and basic regression checks\n    \n- Repeatable collection-level test execution\n    \n- Technical troubleshooting and defect resolution\n    \n\nAll results were obtained through actual hands-on execution in Postman against the JSONPlaceholder public REST API. Collection Runner screenshots provide supporting evidence.\n\nResponse times represent observed execution results rather than formal performance benchmarks. Create, update and delete operations are simulated by the test API and do not permanently modify server records.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60468998",
+    "_collection_link": "https://go.postman.co/collection/60468998-1c2c696f-385c-4b19-9165-1544980fbffc?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "API-001 - GET Existing Record",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\n    pm.response.to.have.status(200);\n});\n\npm.test(\"Response is valid JSON\", function () {\n    pm.response.to.be.json;\n});\n\npm.test(\"Record ID is 1\", function () {\n    pm.expect(pm.response.json().id).to.eql(1);\n});\n\npm.test(\"User ID is 1\", function () {\n    pm.expect(pm.response.json().userId).to.eql(1);\n});\n\npm.test(\"Response contains title and body\", function () {\n    pm.expect(pm.response.json()).to.have.property(\"title\");\n    pm.expect(pm.response.json()).to.have.property(\"body\");\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts/1",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts",
+            "1"
+          ]
+        },
+        "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+      },
+      "response": []
+    },
+    {
+      "name": "API-002 - GET Nonexistent Record",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 404\", function () {\r\n    pm.response.to.have.status(404);\r\n});\r\n\r\npm.test(\"Response is valid JSON\", function () {\r\n    pm.response.to.be.json;\r\n});\r\n\r\npm.test(\"Response body is an empty object\", function () {\r\n    pm.expect(pm.response.json()).to.deep.equal({});\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts/9999",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts",
+            "9999"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API-003 - POST Create Support Record",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 201\", function () {\n    pm.response.to.have.status(201);\n});\n\npm.test(\"Response is valid JSON\", function () {\n    pm.response.to.be.json;\n});\n\npm.test(\"New record ID is returned\", function () {\n    pm.expect(pm.response.json().id).to.be.a(\"number\");\n});\n\npm.test(\"Support ticket ID is correct\", function () {\n    pm.expect(pm.response.json().ticketId).to.eql(\"IF-101\");\n});\n\npm.test(\"Customer name is correct\", function () {\n    pm.expect(pm.response.json().customer).to.eql(\"Northstar Demo\");\n});\n\npm.test(\"Priority is High\", function () {\n    pm.expect(pm.response.json().priority).to.eql(\"High\");\n});\n\npm.test(\"Ticket status is Open\", function () {\n    pm.expect(pm.response.json().status).to.eql(\"Open\");\n});\n"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Completed issue reverts to Open\",\n  \"body\": \"Customer reports that completed issues revert to Open after refreshing the dashboard.\",\n  \"userId\": 1,\n  \"ticketId\": \"IF-101\",\n  \"customer\": \"Northstar Demo\",\n  \"priority\": \"High\",\n  \"status\": \"Open\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts"
+          ]
+        },
+        "description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
+      },
+      "response": []
+    },
+    {
+      "name": "API-004 - PATCH Update Existing Record",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Response is valid JSON\", function () {\r\n    pm.response.to.be.json;\r\n});\r\n\r\npm.test(\"Record ID remains unchanged\", function () {\r\n    pm.expect(pm.response.json().id).to.eql(1);\r\n});\r\n\r\npm.test(\"User ID remains unchanged\", function () {\r\n    pm.expect(pm.response.json().userId).to.eql(1);\r\n});\r\n\r\npm.test(\"Title was successfully updated\", function () {\r\n    pm.expect(pm.response.json().title).to.eql(\r\n        \"IF-101 - Issue status persistence defect resolved\"\r\n    );\r\n});\r\n\r\npm.test(\"Original body remains unchanged\", function () {\r\n    pm.expect(pm.response.json().body).to.eql(\r\n        \"quia et suscipit\\nsuscipit recusandae consequuntur expedita et cum\\nreprehenderit molestiae ut ut quas totam\\nnostrum rerum est autem sunt rem eveniet architecto\"\r\n    );\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"IF-101 - Issue status persistence defect resolved\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts/1",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API-005 - DELETE Existing Record",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Response is valid JSON\", function () {\r\n    pm.response.to.be.json;\r\n});\r\n\r\npm.test(\"Delete response is an empty object\", function () {\r\n    pm.expect(pm.response.json()).to.deep.equal({});\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts/1",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
