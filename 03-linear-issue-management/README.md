@@ -125,3 +125,9 @@ The Done status represents completion of the portfolio exercise, not confirmatio
 **Author:** Kendra Rogers
 
 **Completed:** November 2026
+
+## Visual Evidence
+
+The screenshot below demonstrates the completed Linear issue, including defect documentation, priority, ownership, classification, and final workflow status.
+
+![Completed Linear Issue ISS-5](./linear-completed-issue.png)
