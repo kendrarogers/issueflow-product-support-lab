@@ -121,3 +121,9 @@ These tests demonstrate API testing and troubleshooting competencies. They do no
 **Author:** Kendra Rogers
 
 **Completed:** November 2026
+
+## Visual Evidence
+
+The screenshot below demonstrates successful automated API testing using Postman Collection Runner, with 24 passed assertions, zero failures, and zero execution errors.
+
+![Postman Collection Runner Results](./postman-test-results.png)
