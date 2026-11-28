@@ -18,7 +18,7 @@ All three projects are connected through a single simulated customer case, IF-10
 
 ## Portfolio Projects
 
-### 01 | Software Bug Investigation
+### [01 | Software Bug Investigation](./01-bug-investigation/)
 
 - Software defect reproduction
 - Expected versus actual behavior
@@ -27,7 +27,7 @@ All three projects are connected through a single simulated customer case, IF-10
 - Structured defect documentation
 - Root cause investigation methodology
 
-### 02 | REST API Testing & Troubleshooting
+### [02 | REST API Testing & Troubleshooting](./02-api-testing/)
 
 - REST API testing using Postman
 - GET, POST, PATCH, and DELETE requests
@@ -48,7 +48,7 @@ All three projects are connected through a single simulated customer case, IF-10
 | Execution errors | 0 |
 | Assertion pass rate | 100% |
 
-### 03 | Linear Issue Management
+### [03 | Linear Issue Management](./03-linear-issue-management/)
 
 - Issue creation and classification
 - Priority and ownership assignment
